@@ -40,19 +40,20 @@ Tradução:
   banco (MARIADB_DATABASE) e executa qualquer arquivo .sql que esteja
   montado em /docker-entrypoint-initdb.d
 
-- No nosso projeto, isso é feito por esta linha do compose.yaml:
+- No nosso projeto, isso é feito por esta linha do compose.yaml, que vem
+  comentada porque o padrão é o Flyway criar o banco (ver seção 5):
 
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql
 
-  Ou seja, no nosso caso, o init.sql roda automaticamente e cria/popula a tabela
-  book dentro do banco db_books.
+  Com ela descomentada, o init.sql roda automaticamente e cria/popula as
+  tabelas do projeto dentro do banco db_bookstore.
 
 ------------------------------------------------------------------
  2. A regra mais importante: init.sql só roda UMA VEZ
 ------------------------------------------------------------------
 
 Os dados do MariaDB não ficam soltos no container. Eles são gravados
-em um volume do Docker (no nosso caso, vol_books), que existe
+em um volume do Docker (no nosso caso, vol_bookstore), que existe
 separado do container.
 
 Por isso:
@@ -92,17 +93,40 @@ inicialização e o init.sql roda de novo do zero.
 docker volume ls
 
 # Remover um volume específico manualmente (container já parado)
-docker volume rm vol_books
+docker volume rm vol_bookstore
 
 # Subir tudo do zero (cria volume novo + roda init.sql de novo)
 docker compose down -v
 docker compose up -d
 
 # Conferir se os dados iniciais foram criados
-docker exec db mariadb -u root -psecret db_books -e "SELECT * FROM book;"
+docker exec db mariadb -u root -psecret db_bookstore -e "SELECT * FROM tbl_book;"
 
 ------------------------------------------------------------------
- 5. Em síntese
+ 5. Testar sem Flyway e sem o suporte a Docker Compose do Spring
+------------------------------------------------------------------
+
+| Arquivo                | O que descomentar                  |
+|------------------------|------------------------------------|
+| compose.yaml           | linha do volume com o init.sql     |
+| application.properties | spring.docker.compose.enabled=false|
+| application.properties | spring.flyway.enabled=false        |
+
+Depois, na pasta do projeto:
+
+# 1. Remover o volume antigo (apaga os dados)
+docker compose -f compose.yaml down -v
+
+# 2. Subir o banco (o terminal fica preso nos logs)
+docker compose -f compose.yaml up
+
+# 3. Em outro terminal, quando o banco estiver pronto, subir a aplicação
+./mvnw spring-boot:run
+
+Para voltar ao Flyway: comente as três linhas de novo e repita o passo 1.
+
+------------------------------------------------------------------
+ 6. Em síntese
 ------------------------------------------------------------------
 
 | Ação                          | init.sql roda de novo? |
@@ -110,7 +134,7 @@ docker exec db mariadb -u root -psecret db_books -e "SELECT * FROM book;"
 | docker compose stop->start    | Não                     |
 | docker compose down (sem -v)  | Não                     |
 | docker compose down -v        | Sim (na próxima subida) |
-| docker volume rm vol_books    | Sim (na próxima subida) |
+| docker volume rm vol_bookstore| Sim (na próxima subida) |
 
 E lembre-se: por que remover só o container não é
 suficiente para reiniciar os dados do banco? Porque quem guarda os
