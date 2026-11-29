@@ -168,7 +168,7 @@ services:
         image: 'mariadb:lts'
         container_name: db
         volumes:
-            #  - ./init.sql:/docker-entrypoint-initdb.d/init.sql # leia more-about-db-initialization.txt
+#            - ./init.sql:/docker-entrypoint-initdb.d/init.sql # leia more-about-db-initialization.txt
             - vol_bookstore:/var/lib/mysql
         environment:
             - 'MARIADB_DATABASE=${MARIADB_DATABASE}'
@@ -182,7 +182,7 @@ volumes:
         name: "vol_bookstore" # Set volume name
 ```
 
-> O projeto ainda mantém um `init.sql` na raiz (não utilizado pelo Compose, pois a linha correspondente está comentada). Ele existe apenas como referência histórica de uma inicialização "manual" via `/docker-entrypoint-initdb.d`, hoje substituída pelas migrações do Flyway descritas mais abaixo. Detalhes sobre como o MariaDB processa esse tipo de script estão em `more-about-db-initialization.txt`, no mesmo diretório.
+> O projeto também tem um `init.sql` na raiz, com as mesmas tabelas e dados das migrações do Flyway descritas mais abaixo. Por padrão ele não é usado, pois a linha correspondente está comentada. Para testar sem o Flyway e sem o suporte a Docker Compose do Spring, siga a seção 5 de `more-about-db-initialization.txt`, no mesmo diretório.
 
 Crie um arquivo `.env` no diretório raiz:
 
@@ -198,14 +198,24 @@ MARIADB_DATABASE=db_bookstore
 Crie/atualize `src/main/resources/application.properties`:
 
 ```properties
+# Database Configuration
+# Com o suporte a Docker Compose ativo, o Spring ignora a url, o usuário e a senha abaixo
+spring.datasource.url=jdbc:mariadb://localhost:3306/db_bookstore
+spring.datasource.username=root
+spring.datasource.password=secret
+
 # Thymeleaf cache (disable in dev)
 spring.thymeleaf.cache=false
 
 # Docker container will not be closed when application shutdown
 #spring.docker.compose.lifecycle-management=start_only
 
+# Para usar o init.sql no lugar do Flyway, descomente as duas propriedades abaixo
+# (passo a passo em more-about-db-initialization.txt)
 # Whether Docker Compose support is enabled
 #spring.docker.compose.enabled=false
+# Whether Flyway runs the migrations on startup
+#spring.flyway.enabled=false
 
 # Optional: Enable SQL logging to see Hibernate dirty checking in action
 # https://docs.spring.io/spring-boot/docs/current/reference/html/application-properties.html
