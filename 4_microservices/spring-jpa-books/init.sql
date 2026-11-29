@@ -35,8 +35,8 @@ ALTER TABLE tbl_user
     ADD CONSTRAINT FK_TO_ROLE_ID
         FOREIGN KEY (user_fk_role) REFERENCES tbl_role (role_id);
 
-insert tbl_role (role) values ('admin');
-insert tbl_role (role) values ('student');
+insert tbl_role (role) values ('ROLE_ADMIN');
+insert tbl_role (role) values ('ROLE_USER');
 
 insert tbl_user (user_name, user_password, user_fk_role)
        values ('admin', '$2a$12$gfTMWrXUwBU.eVPVYbz9C.dPg9kFfRCfL8oYa1TOZg63QCD8nKi1C', 1 );
@@ -48,7 +48,7 @@ INSERT INTO tbl_book (book_title, book_price)
 VALUES ('The Secrets of the Universe', 19.99),
        ('Adventures in Spring Boot', 25.50),
        ('Mastering Thymeleaf', 29.99),
-       ('The Art of MariaDB', 35.00),
+       ('The Art of MySQL', 35.00),
        ('Bootstrap for Beginners', 15.75),
        ('Deep Dive into JDBC', 27.45),
        ('Spring Security Unleashed', 32.99),
