@@ -16,7 +16,7 @@ Se você quer rodar a app fora de container (e fora do IntelliJ), o ideal é:
 > (erro `InnoDB: File ./ib_logfile0 was not found`). Apague o volume uma única vez com `docker compose down -v`.
 
 ```bash
-cd 4_microservices/spring-jpa-books
+cd 4_docker-deployment/spring-jpa-books
 docker compose up -d mariadb
 ```
 
@@ -25,7 +25,7 @@ docker compose up -d mariadb
 Antes de executar, garanta que você está no diretório do projeto e que o JAR foi gerado:
 
 ```bash
-cd ~/github/p3/4_microservices/spring-jpa-books
+cd ~/github/p3/4_docker-deployment/spring-jpa-books
 ./mvnw clean package -DskipTests
 ```
 

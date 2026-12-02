@@ -3,9 +3,17 @@
 Este guia mostra como:
 1. Construir uma imagem pronta para distribuição que contém apenas o JAR executável do Spring Boot.
 2. Executar a aplicação em um contêiner Docker usando um banco de dados externo (por exemplo, MariaDB).
-3. Implantar a aplicação em uma arquitetura de microsserviços:
-   - `bookstore-app`: o serviço principal da aplicação, que usa o banco de dados.
+3. Implantar a stack com Docker Compose, em dois serviços:
+   - `bookstore-app`: a aplicação inteira (um único JAR), que usa o banco de dados.
    - `mariadb`: o serviço de banco de dados.
+
+> **Atenção:** isto **não** é uma arquitetura de microsserviços, e sim um monólito em contêiner.
+>
+> | | Esta aplicação | Microsserviços |
+> |---|---|---|
+> | Implantação | um único JAR | um artefato por serviço |
+> | Divisão | camadas técnicas (controller, service, repository) | capacidades de negócio |
+> | Dados | um banco para tudo | cada serviço é dono dos seus dados |
 
 > ### Resumo: como containerizar manualmente a aplicação criando uma imagem Docker
 >
@@ -28,8 +36,8 @@ O projeto inclui um `Dockerfile` multi-stage e um `compose-deploy.yaml` que defi
   - Expõe a porta `8080` e inicia a aplicação com `ENTRYPOINT ["java", "-jar", "application.jar"]`.
 
 Benefícios:
-- Imagem de runtime menor e inicialização mais rápida.
-- Cada camada é uma instrução `COPY` separada: ao alterar apenas o código da aplicação, o Docker reaproveita do cache as camadas de dependências.
+- Reaproveitamento do cache: cada camada é uma instrução `COPY` separada. Ao alterar apenas o código da aplicação, o Docker reaproveita as camadas de dependências ([documentação](https://docs.spring.io/spring-boot/reference/packaging/container-images/efficient-images.html)).
+- Inicialização um pouco mais rápida: o JAR extraído evita o custo de carregar classes de JARs aninhados ([documentação](https://docs.spring.io/spring-boot/reference/packaging/efficient.html)).
 
 Somado ao uso de convenção sobre configuração, o Spring Boot também favorece um modelo de execução baseado em um arquivo JAR independente, conhecido como **fat JAR**. Antes do Spring Boot, a forma mais comum de executar uma aplicação Spring era implantá-la como um arquivo WAR em um servidor web Java EE, como o Apache Tomcat. A implantação de WAR ainda é suportada pelo Spring Boot.
 
@@ -47,7 +55,7 @@ Use esta seção quando quiser construir a imagem da aplicação manualmente. O 
 
 ```bash
 # Navegue até o diretório do projeto
-cd /Users/cesar/github/p3/4_microservices/spring-jpa-books
+cd /Users/cesar/github/p3/4_docker-deployment/spring-jpa-books
 
 # Gere o arquivo JAR da aplicação (o Dockerfile copia o JAR de target/)
 ./mvnw clean package -DskipTests
@@ -115,7 +123,7 @@ O `compose-deploy.yaml` define dois serviços: `mariadb` e `bookstore-app`. O se
 
 ```bash
 # Navegue até o diretório do projeto
-cd /Users/cesar/github/p3/4_microservices/spring-jpa-books
+cd /Users/cesar/github/p3/4_docker-deployment/spring-jpa-books
 
 # 1) Copie o template de variáveis de ambiente e ajuste os valores
 #    (atenção: se o .env já existir, ele será sobrescrito)
