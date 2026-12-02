@@ -1,4 +1,12 @@
 services:
+    # ARQUITETURA: monolito multilayered e multitier
+    #   multilayered (camadas logicas, no codigo):  controller -> service -> repository
+    #   multitier (camadas fisicas, em execucao):   navegador -> bookstore-app -> mariadb
+    # O banco roda em outro tier: outro conteiner, acessado pela rede.
+    #
+    # ATENCAO: "servico" aqui e um servico do Compose (um conteiner). Esta stack e um
+    # monolito + banco de dados, NAO uma arquitetura de microsservicos. As citacoes abaixo
+    # vem de livros sobre microsservicos e servem apenas para explicar o nome do servico.
     # From the book "Spring Microservices in Action" (2nd Edition)
     # "Applies a label to each service launched. This becomes the DNS entry for the Docker instance
     # when it starts, which is how other services access it.""

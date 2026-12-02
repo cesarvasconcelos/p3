@@ -1,5 +1,14 @@
 # Como executar os testes
 
+> **Arquitetura desta aplicação:** um monólito *multilayered* e *multitier*. Não são microsserviços.
+>
+> | Termo | O que divide | Nesta aplicação |
+> |---|---|---|
+> | *Multilayered* | o código, em camadas lógicas (técnicas) | controller → service → repository |
+> | *Multitier* | a execução, em camadas físicas | navegador → `bookstore-app` → `mariadb` |
+>
+> O banco roda em outro *tier*: outro contêiner, acessado pela rede.
+
 > **Lembrete:** a máquina pode não ter o Maven configurado no `PATH`. Nesse caso, use o **Maven Wrapper** (`./mvnw`) incluído no projeto no lugar de `mvn`. Todos os comandos abaixo funcionam com `./mvnw` (no Windows, use `mvnw.cmd`).
 >
 > Execute os comandos sempre a partir da pasta do projeto (onde está o `pom.xml`).

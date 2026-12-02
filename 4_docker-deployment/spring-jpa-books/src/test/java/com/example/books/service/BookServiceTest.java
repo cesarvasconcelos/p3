@@ -23,7 +23,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
  * Testes unitários puros para BookService — sem contexto Spring, sem banco de dados real (só um mock).
  *
  * Maven (via terminal):
- *   - Diretorio base: /Users/cesar/github/p3/4_microservices/spring-jpa-books
+ *   - Diretorio base: /Users/cesar/github/p3/4_docker-deployment/spring-jpa-books
  *   - Rodar apenas esta classe:
  *       ./mvnw -Dtest=BookServiceTest test
  *   - Rodar um unico teste da classe:

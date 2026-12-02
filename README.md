@@ -18,7 +18,7 @@ programação.
 - Operações CRUD, submissão de formulários HTML, validação e integração com banco de dados
 - Projetos e módulos do ecossistema Spring: [Spring Web MVC](https://docs.spring.io/spring-framework/reference/web/webmvc.html), [Spring Integration](https://spring.io/projects/spring-integration), [Spring Testing](https://docs.spring.io/spring-framework/reference/testing.html), [Spring Boot](https://spring.io/projects/spring-boot), [Spring Data JPA](https://spring.io/projects/spring-data-jpa), [Spring Security](https://spring.io/projects/spring-security) e [Spring AOP](https://docs.spring.io/spring-framework/reference/core/aop.html)
 - No Spring Security, como realizar autenticação com login, gerência de sessões e autorização baseada em privilégios
-- Discutir boas práticas no projeto de aplicações orientadas a microsserviços
+- Discutir a diferença entre um monólito em contêiner e uma arquitetura de microsserviços
 - Construir APIs REST e aplicações Web com [Spring MVC](https://docs.spring.io/spring-framework/reference/web/webmvc.html), [Thymeleaf](https://www.thymeleaf.org/) e [Bootstrap CSS](https://getbootstrap.com/)
 - Persistência em banco de dados usando [Spring Data JDBC](https://spring.io/projects/spring-data-jdbc)/[JPA](https://spring.io/projects/spring-data-jpa), [MariaDB](https://mariadb.org/documentation/) e [Flyway](https://flywaydb.org/)
 - Como utilizar frameworks ORM (por exemplo, [Hibernate](https://hibernate.org/orm/))

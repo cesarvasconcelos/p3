@@ -1,4 +1,4 @@
-# Como implantar a Bookstore App (microsserviços) na máquina do cliente com Docker e banco de dados (sem Docker Compose e sem .env)
+# Como implantar a Bookstore App na máquina do cliente com Docker e banco de dados (sem Docker Compose e sem .env)
 
 Este guia mostra uma forma simples de implantar a Bookstore App na máquina do cliente, com um banco de dados
 externo, usando apenas o comando `docker run`.
